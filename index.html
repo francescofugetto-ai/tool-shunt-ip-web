@@ -1,0 +1,701 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tool Shunt IP">
+<meta name="theme-color" content="#FAF9F7">
+<script data-iphone="sentinella">
+(function(){
+var h=document.documentElement, msg="";
+function ha(c){ return (" "+h.className+" ").indexOf(" "+c+" ")>=0; }
+// L'errore puo' arrivare prima che l'avviso esista — uno script in <head> che
+// non si lascia leggere —: il messaggio si tiene da parte e si scrive quando
+// la pagina c'e'.
+function scrivi(){
+  var e=document.getElementById("nmerr");
+  if(e&&msg) e.textContent="Errore del motore: "+msg;
+}
+function ko(m){
+  if(m&&!msg) msg=m;
+  if(!ha("motore-ko")) h.className+=" motore-ko";
+  scrivi();
+}
+h.className+=" js";
+window.onerror=function(m,src,riga,col){
+  m=String(m);
+  if(/^Script error\.?$/.test(m)) m="il browser non ne mostra il dettaglio (\u00abScript error.\u00bb)";
+  ko(m+(riga?" (riga "+riga+(col?", colonna "+col:"")+")":""));
+};
+document.addEventListener("DOMContentLoaded",function(){
+  if(!ha("motore-ok")) ko(msg||"il motore non ha completato l'avvio"); else scrivi();
+});
+})();
+</script>
+<title>Chiudere lo shunt — cardiopatie congenite dell'adulto ed Eisenmenger</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+  :root {
+    --bg:#FAF9F7; --surface:#FFFFFF; --surface-alt:#F3F2EF;
+    --border:rgba(11,11,11,0.10); --border-strong:rgba(11,11,11,0.18);
+    --text-primary:#0B0B0B; --text-secondary:#52514E; --text-muted:#76746F;
+    --accent-blue:#2A78D6;   --accent-blue-bg:#E6F1FB;   --accent-blue-border:#B5D4F4;
+    --accent-amber:#BA7517;  --accent-amber-bg:#FAEEDA;  --accent-amber-border:#FAC775;
+    --accent-red:#A32D2D;    --accent-red-bg:#FCEBEB;    --accent-red-border:#F7C1C1;
+    --accent-green:#3B6D11;  --accent-green-bg:#EAF3DE;  --accent-green-border:#C0DD97;
+    --cor-1:#3B8E5A; --cor-2a:#E0A82E; --cor-2b:#DE7E3C; --cor-3:#B33A3A;
+    --k0:#2E7D4F; --k0-bg:#E2F3E8; --k0-bd:#A6D9B8;
+    --k1:#2A78D6; --k1-bg:#E3EFFB; --k1-bd:#A9CBF1;
+    --k2:#8A6A00; --k2-bg:#FBF3C8; --k2-bd:#EBD56C;
+    --k3:#B45309; --k3-bg:#FDEBD8; --k3-bd:#F4BD85;
+    --k4:#A32D2D; --k4-bg:#FCE3E3; --k4-bd:#F0A9A9;
+    --grid:rgba(42,120,214,.08);
+    --font:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    --display:'IBM Plex Sans Condensed','Arial Narrow',-apple-system,'Segoe UI',sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,Consolas,'Courier New',monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#111418; --surface:#181C22; --surface-alt:#20252D;
+      --border:rgba(255,255,255,.10); --border-strong:rgba(255,255,255,.19);
+      --text-primary:#E7EAEE; --text-secondary:#B8BEC7; --text-muted:#949BA5;
+      --accent-blue:#72AAEE;   --accent-blue-bg:#18283A;   --accent-blue-border:#2E4B6C;
+      --accent-amber:#E3A94F;  --accent-amber-bg:#30250F;  --accent-amber-border:#5D4719;
+      --accent-red:#EF8E8E;    --accent-red-bg:#361B1B;    --accent-red-border:#6B3232;
+      --accent-green:#95C873;  --accent-green-bg:#1C2A13;  --accent-green-border:#3C5626;
+      --k0:#8FD3A8; --k0-bg:#132B1D; --k0-bd:#2D5A3E;
+      --k1:#8EC0F5; --k1-bg:#16283C; --k1-bd:#2F5378;
+      --k2:#EDD36A; --k2-bg:#2C260C; --k2-bd:#5E5120;
+      --k3:#F3B27A; --k3-bg:#33210F; --k3-bd:#6B4524;
+      --k4:#F29A9A; --k4-bg:#361B1B; --k4-bd:#6B3232;
+      --grid:rgba(114,170,238,.07);
+      color-scheme:dark;
+    }
+  }
+  body { font-family:var(--font); background:var(--bg); color:var(--text-primary); font-size:14.5px; line-height:1.65; -webkit-font-smoothing:antialiased; }
+  .page { max-width:960px; margin:0 auto; padding:0 16px 4rem; }
+  strong, b { font-weight:600; }
+  em { font-style:italic; }
+  .muted { color:var(--text-muted); }
+  .hero { margin:0 -16px 0; padding:2.2rem 16px 1.3rem; border-bottom:1px solid var(--border);
+          background-color:var(--bg);
+          background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+          background-size:22px 22px; }
+  .kicker { font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--accent-blue); margin-bottom:8px; }
+  .headline { font-family:var(--display); font-size:30px; font-weight:700; line-height:1.12; margin-bottom:10px; }
+  .lede { font-size:14.5px; color:var(--text-secondary); max-width:760px; margin-bottom:12px; }
+  .lede strong { color:var(--text-primary); }
+  .meta-row { display:flex; flex-wrap:wrap; gap:6px 8px; font-size:12px; }
+  .meta-chip { background:var(--surface); border:1px solid var(--border-strong); border-radius:99px; padding:2px 10px; color:var(--text-secondary); overflow-wrap:anywhere; }
+  .meta-chip strong { color:var(--text-primary); }
+  .bar { position:-webkit-sticky;position:sticky; top:0; z-index:30; background:var(--bg); border-bottom:1px solid var(--border-strong);
+         margin:0 -16px 1.2rem; padding:8px 16px; display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; }
+  .bar .lbl { font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--text-muted); }
+  .bar .sp { flex:1 1 auto; }
+  .btn { font:600 12.5px var(--font); padding:6px 13px; border-radius:99px; border:1px solid var(--border-strong); background:var(--surface); color:var(--text-secondary); cursor:pointer; }
+  .btn:hover { border-color:var(--accent-blue); color:var(--accent-blue); }
+  .stage { display:flex; align-items:baseline; gap:10px; margin:2rem 0 .7rem; padding-bottom:6px; border-bottom:2px solid var(--border-strong); }
+  .stage-n { font-family:var(--mono); font-size:12px; font-weight:600; color:#FFFFFF; background:var(--accent-blue); border-radius:6px; padding:1px 7px; }
+  .stage-t { font-family:var(--display); font-size:20px; font-weight:700; line-height:1.2; }
+  .stage-w { margin-left:auto; font-size:11.5px; color:var(--text-muted); text-align:right; }
+  .card { background:var(--surface); border:1px solid var(--border-strong); border-radius:12px; padding:14px 16px; margin-bottom:12px; }
+  .card h3 { font-size:13px; font-weight:600; letter-spacing:.02em; margin-bottom:8px; color:var(--text-secondary); }
+  .card h3.sep { margin-top:12px; padding-top:10px; border-top:1px solid var(--border-strong); }
+  .fl { font-size:12.5px; font-weight:600; color:var(--text-secondary); min-width:150px; }
+  .fl small { display:block; font-weight:400; color:var(--text-muted); font-size:11.5px; }
+  input[type=number] { font:500 15px var(--font); color:var(--text-primary); background:var(--surface); border:1px solid var(--border-strong); border-radius:8px; padding:6px 9px; width:92px; text-align:center; }
+  .seg { display:inline-flex; flex-wrap:wrap; border:1px solid var(--border-strong); border-radius:10px; overflow:hidden; max-width:100%; }
+  .seg label { position:relative; cursor:pointer; }
+  .seg input { position:absolute; opacity:0; width:1px; height:1px; }
+  .seg span { display:block; padding:6px 12px; font-size:13.5px; font-weight:500; color:var(--text-secondary); border-right:1px solid var(--border); }
+  .seg label:last-child span { border-right:none; }
+  .seg input:checked + span { background:var(--text-primary); color:var(--bg); }
+  .seg input:focus-visible + span { outline:2px solid var(--accent-blue); outline-offset:-2px; }
+  .seg.col { display:flex; flex-direction:column; }
+  .seg.col span { border-right:none; border-bottom:1px solid var(--border); }
+  .seg.col label:last-child span { border-bottom:none; }
+  .seg.col small { display:block; font-weight:400; font-size:11.5px; opacity:.8; }
+  .chk { display:flex; align-items:flex-start; gap:9px; padding:6px 0; font-size:14px; line-height:1.45; border-bottom:1px dashed var(--border); cursor:pointer; }
+  .chk:last-child { border-bottom:none; }
+  .chk input { margin-top:3px; width:17px; height:17px; flex:0 0 auto; accent-color:var(--accent-blue); }
+  .chk small { display:block; color:var(--text-muted); font-size:12px; }
+  .chk .tx { flex:1 1 auto; min-width:0; }
+  .chk.on .tx { color:var(--text-primary); font-weight:500; }
+  .chk.conf { margin-top:6px; border-top:1px solid var(--border-strong); padding-top:9px; }
+  .peso { font-family:var(--mono); font-size:11px; color:var(--text-muted); }
+  .peso .ne { color:var(--accent-amber); font-weight:600; }
+  .grp { font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--text-muted); margin:10px 0 2px; }
+  .grp:first-child { margin-top:0; }
+  .riga { display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; padding:6px 0; border-bottom:1px dashed var(--border); }
+  .riga:last-child { border-bottom:none; }
+  .riga .fl { min-width:0; flex:1 1 180px; }
+  .hide { display:none !important; }
+  .esito { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin-bottom:4px; }
+  .cat { display:inline-block; font-size:12.5px; font-weight:600; border-radius:99px; padding:2px 10px; border:1px solid; }
+  .k0 { color:var(--k0); background:var(--k0-bg); border-color:var(--k0-bd); }
+  .k1 { color:var(--k1); background:var(--k1-bg); border-color:var(--k1-bd); }
+  .k2 { color:var(--k2); background:var(--k2-bg); border-color:var(--k2-bd); }
+  .k3 { color:var(--k3); background:var(--k3-bg); border-color:var(--k3-bd); }
+  .k4 { color:var(--k4); background:var(--k4-bg); border-color:var(--k4-bd); }
+  .kx { color:var(--text-muted); background:var(--surface-alt); border-color:var(--border-strong); }
+  .big { font-family:var(--display); font-size:24px; font-weight:700; line-height:1.15; }
+  .cor { display:inline-block; font-family:var(--mono); font-size:11px; font-weight:600; color:#FFFFFF; border-radius:4px; padding:0 5px; margin:0 1px; white-space:nowrap; vertical-align:1px; }
+  .c1 { background:var(--cor-1); } .c2a { background:var(--cor-2a); color:#1D1602; } .c2b { background:var(--cor-2b); } .c3 { background:var(--cor-3); }
+  .cf { background:var(--surface-alt); color:var(--text-secondary); border:1px dashed var(--border-strong); }
+  .pg { font-family:var(--mono); font-size:11px; color:var(--text-muted); }
+  .nota { border-left:3px solid var(--accent-amber); background:var(--accent-amber-bg); border-radius:0 8px 8px 0; padding:7px 11px; margin-top:8px; font-size:13.5px; }
+  .nota.info { border-left-color:var(--accent-blue); background:var(--accent-blue-bg); }
+  .nota.stop { border-left-color:var(--accent-red); background:var(--accent-red-bg); }
+  .nota.ok { border-left-color:var(--accent-green); background:var(--accent-green-bg); }
+  .nota.spenta { border-left-color:var(--border-strong); background:var(--surface-alt); color:var(--text-secondary); }
+  .nota strong { color:var(--text-primary); }
+  .ed { border:1px solid var(--border-strong); border-radius:10px; padding:10px 12px; margin-top:10px; }
+  .ed.prev { border-color:var(--accent-blue-border); background:var(--accent-blue-bg); }
+  .ed .edt { font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--text-muted); margin-bottom:4px; }
+  .ed.prev .edt { color:var(--accent-blue); }
+  .ed .tx { font-size:13.5px; overflow-wrap:anywhere; }
+  .conta { font-size:13.5px; margin-top:6px; }
+  .conta li { margin:2px 0 2px 18px; }
+  .passo { display:flex; gap:10px; padding:8px 0; border-bottom:1px dashed var(--border); }
+  .passo:last-child { border-bottom:none; }
+  .passo .ico { flex:0 0 26px; font-weight:700; text-align:center; font-family:var(--mono); font-size:13px; padding-top:1px; }
+  .passo .tx { flex:1 1 auto; font-size:14px; min-width:0; overflow-wrap:anywhere; }
+  .passo.att { background:var(--accent-blue-bg); border-radius:8px; border-bottom-color:transparent; padding:8px 8px; margin:2px -8px; }
+  .passo.att .ico { color:var(--accent-blue); }
+  .lista li { margin:4px 0 4px 18px; font-size:13.5px; }
+  .vv { font-family:var(--mono); font-size:12px; color:var(--text-muted); }
+  .foot { margin-top:2.4rem; padding-top:1rem; border-top:1px solid var(--border-strong); font-size:12px; color:var(--text-muted); line-height:1.7; }
+  .foot strong { color:var(--text-secondary); }
+  .tab { width:100%; border-collapse:collapse; font-size:13px; margin-top:4px; }
+  .tab th, .tab td { text-align:left; padding:5px 6px; border-bottom:1px solid var(--border); vertical-align:top; }
+  .tab th { font-size:11.5px; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:.04em; white-space:nowrap; overflow-wrap:normal; }
+  .tab td.n { font-family:var(--mono); white-space:nowrap; text-align:right; }
+  .tab tr.on td { background:var(--accent-blue-bg); font-weight:600; }
+
+  .passo.off .tx, .passo.off .ico { color:var(--text-muted); }
+  .passo.off .cor { opacity:.55; }
+  .passo.stp { background:var(--accent-red-bg); border-radius:8px; border-bottom-color:transparent; padding:8px 8px; margin:2px -8px; }
+  .passo.stp .ico { color:var(--accent-red); }
+  .gr { display:inline-block; font-family:var(--mono); font-size:10.5px; color:var(--text-secondary); background:var(--surface-alt); border:1px dashed var(--border-strong); border-radius:4px; padding:0 5px; white-space:normal; vertical-align:1px; }
+  .sot { font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--text-muted); margin:12px 0 2px; }
+  .sot:first-child { margin-top:0; }
+  .mai { font-size:11.5px; font-weight:600; color:var(--accent-red); }
+  @media (max-width:640px) {
+    .page { overflow-wrap:anywhere; }
+    .headline { font-size:25px; }
+    .stage-w { display:none; }
+    .fl { min-width:0; width:100%; }
+    .big { font-size:21px; }
+  }
+  @media print { .bar { position:static; } }
+</style>
+<style data-iphone="stile">
+/* L'avviso e' visibile per costruzione: lo nasconde solo la classe che la
+   sentinella mette quando JavaScript esiste, e lo rimostra quando il motore
+   muore. Nell'anteprima dell'iPhone nessuna delle due arriva. */
+#nomotore{background:#FCEBEB;border:1.5px solid #A32D2D;border-radius:10px;
+ padding:12px 15px;margin:0 0 1.1rem;font-size:13.5px;line-height:1.6;color:#0B0B0B;
+ font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
+#nomotore strong{display:block;color:#A32D2D;font-size:15px;margin-bottom:4px}
+#nomotore p{margin:6px 0 0}
+#nomotore a{color:#A32D2D}
+#nomotore .nmurl{font-family:'SFMono-Regular',Consolas,Menlo,monospace;font-size:.92em;word-break:break-all}
+#nomotore .nmerr{display:block;font-family:'SFMono-Regular',Consolas,Menlo,monospace;
+ font-size:11.5px;color:#A32D2D;margin-top:6px;word-break:break-word}
+#nomotore .nmerr:empty{display:none}
+html.js #nomotore{display:none}
+html.js.motore-ko #nomotore{display:block}
+
+#nmprivacy{background:#E2F4F5;border:1px solid #A7DBDE;border-radius:8px;padding:9px 13px;
+ margin:0 0 1rem;font-size:12.5px;line-height:1.55;color:#0B0B0B;
+ font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
+@media print{#nmprivacy{display:none}}
+</style>
+</head>
+<body>
+<div class="nomotore" id="nomotore" role="alert">
+ <strong>Motore di calcolo non attivo</strong>
+ <p>I calcoli, i filtri e i comandi di questa pagina <b>non funzionano</b>: dove leggi «—» non c'è un
+ valore. Il testo resta leggibile, i numeri che dipendono dai tuoi dati no. Non usare questa pagina
+ per decidere una dose.</p>
+ <p>Su iPhone e iPad succede sempre con un file salvato sul telefono: si apre nell'<b>anteprima</b> —
+ dall'app File, da Mail, da WhatsApp —, che mostra la pagina ma non esegue il motore, e Apple non
+ permette di aprirlo in Safari. Sull'iPhone il tool funziona aperto da questo indirizzo, in Safari: <a class="nmurl" href="https://francescofugetto-ai.github.io/tool-shunt-ip-web/">https://francescofugetto-ai.github.io/tool-shunt-ip-web/</a> — poi Condividi, «Aggiungi alla schermata Home». Dopo la prima apertura funziona anche senza rete. Su computer e Android basta aprire il file.</p>
+ <span class="nmerr" id="nmerr"></span>
+</div>
+<div class="nmprivacy" id="nmprivacy">
+ <b>Quello che scrivi resta su questo dispositivo.</b> La pagina non invia niente in rete e non
+ salva niente: nessun dato esce da qui. Per la stessa ragione, <b>chiudendola il contenuto si
+ perde</b> — copia il referto dove ti serve prima di chiudere.
+</div>
+<div class="page">
+<header class="hero">
+  <div class="kicker">Strumento · Ipertensione polmonare · cardiopatie congenite dell'adulto · ESC/ERS 2022</div>
+  <h1 class="headline">Chiudere lo shunt? Cardiopatie congenite dell'adulto e sindrome di Eisenmenger</h1>
+  <p class="lede"><strong>Come si usa.</strong> Si sceglie la forma della <strong>Tab. 21</strong>; nello shunt sistemico-polmonare prevalente si scrivono difetto, Qp/Qs e PVR, e lo strumento dà la riga della <strong>Rec. Table 18</strong> con la sua classe, dopo aver chiesto le esclusioni del testo. Sotto, la <strong>Rec. Table 19</strong>: rischio, bosentan, ossigeno, ferro, anticoagulante, gravidanza, flebotomia. <strong>La chiusura non si decide sui soli numeri emodinamici</strong>: la fonte lo scrive sotto la tabella, e lo strumento lo tiene in vista. <strong>Solo adulto</strong>: nel bambino c'è il progetto pediatrico. <strong>Nessuna dose</strong>: bosentan e gli altri farmaci, con rene e fegato, stanno nel <strong>Tool Farmaci PAH</strong>. <strong>Azzera</strong>, in alto, ricomincia.</p>
+  <div class="meta-row">
+    <span class="meta-chip"><strong>Fonte</strong> 2022 ESC/ERS Guidelines for the diagnosis and treatment of pulmonary hypertension · § 7.5, pp. 3678–3680</span>
+    <span class="meta-chip"><strong>Calcolo</strong> Tab. 21 p. 3678 · esclusioni p. 3679 · Rec. Table 18 e 19 p. 3680</span>
+    <span class="meta-chip"><strong>Accanto</strong> ESC 2025 sulla gravidanza pp. 4507–4509 · studi dopo il 2022, senza cambiare una classe</span>
+  </div>
+</header>
+
+<div class="bar" id="bar" aria-live="polite">
+  <span class="lbl">Forma</span> <span id="barForma" class="cat kx">—</span>
+  <span class="lbl">Chiusura</span> <span id="barChiusura" class="cat kx">—</span>
+  <span class="mai">mai sui soli numeri</span>
+  <span class="sp"></span>
+  <button class="btn" id="azzera" type="button">Azzera</button>
+</div>
+
+<div class="stage"><span class="stage-n">1</span><span class="stage-t">Chi è, e che forma ha</span><span class="stage-w">Tab. 21, p. 3678</span></div>
+<div class="card">
+  <div class="riga"><span class="fl">Paziente</span>
+    <span class="seg">
+      <label><input type="radio" name="paz" value="ad"><span>adulto</span></label>
+      <label><input type="radio" name="paz" value="bam"><span>bambino</span></label>
+    </span></div>
+  <div id="bloccoForma">
+  <div class="riga"><span class="fl">Forma clinica<small>Tab. 21, p. 3678</small></span>
+    <span class="seg col">
+      <label><input type="radio" name="forma" value="eis"><span>sindrome di Eisenmenger<small>difetto ampio, PVR molto alta, shunt invertito o bidirezionale</small></span></label>
+      <label><input type="radio" name="forma" value="prev"><span>shunt sistemico-polmonare prevalente<small>difetto moderato o ampio, PVR lievemente o moderatamente alta, niente cianosi a riposo</small></span></label>
+      <label><input type="radio" name="forma" value="picc"><span>difetto piccolo o coincidente<small>PVR molto alta che il difetto non spiega, quadro simile all'IPAH</small></span></label>
+      <label><input type="radio" name="forma" value="corr"><span>PAH dopo la correzione<small>persiste, o compare mesi o anni dopo, senza lesioni residue significative</small></span></label>
+    </span></div>
+  <div class="riga"><span class="fl">Direzione dello shunt</span>
+    <span class="seg">
+      <label><input type="radio" name="dir" value="sd"><span>sinistro-destro</span></label>
+      <label><input type="radio" name="dir" value="bid"><span>bidirezionale o invertito</span></label>
+    </span></div>
+  <div class="riga"><span class="fl">Cianosi a riposo</span>
+    <span class="seg">
+      <label><input type="radio" name="cian" value="si"><span>sì</span></label>
+      <label><input type="radio" name="cian" value="no"><span>no</span></label>
+    </span></div>
+  </div>
+</div>
+
+<div id="stEmo">
+<div class="stage"><span class="stage-n">2</span><span class="stage-t">Il cateterismo</span><span class="stage-w">p. 3678 · Rec. Table 18, p. 3680</span></div>
+<div class="card">
+  <div class="riga"><span class="fl">Metodo per la portata<small>con uno shunt intracardiaco la termodiluizione va evitata: il Fick diretto è il più accurato (p. 3678)</small></span>
+    <span class="seg">
+      <label><input type="radio" name="met" value="fick"><span>Fick diretto</span></label>
+      <label><input type="radio" name="met" value="termo"><span>termodiluizione</span></label>
+    </span></div>
+  <div class="riga"><span class="fl">PVR di base<small>calcolata · non indicizzata: la Rec. Table 18 scrive WU, non WU·m²</small></span><input type="number" id="pvr" min="0.1" max="40" step="any" inputmode="decimal" placeholder="WU"><span class="vv" id="vPvr">—</span></div>
+  <div class="riga"><span class="fl">PAWP<small>mmHg · la forma post-capillare va esclusa prima (p. 3678)</small></span><input type="number" id="pawp" min="1" max="60" step="any" inputmode="decimal" placeholder="mmHg"><span class="vv" id="vPawp">—</span></div>
+  <div id="bloccoChiusura" class="hide">
+    <div class="riga"><span class="fl">Correggibile<small>con la chirurgia o per via percutanea (Tab. 21, nota a)</small></span>
+      <span class="seg">
+        <label><input type="radio" name="corregg" value="si"><span>sì</span></label>
+        <label><input type="radio" name="corregg" value="no"><span>no</span></label>
+      </span></div>
+    <div class="riga"><span class="fl">Difetto</span>
+      <span class="seg">
+        <label><input type="radio" name="dif" value="asd"><span>DIA</span></label>
+        <label><input type="radio" name="dif" value="vsd"><span>DIV</span></label>
+        <label><input type="radio" name="dif" value="pda"><span>PDA</span></label>
+        <label><input type="radio" name="dif" value="alt"><span>altro</span></label>
+      </span></div>
+    <div class="riga"><span class="fl">Qp/Qs<small>ossimetria compartimentale · la tabella vale oltre 1,5:1</small></span><input type="number" id="qp" min="0.1" max="10" step="any" inputmode="decimal" placeholder=":1"><span class="vv" id="vQp">—</span></div>
+    <div class="riga"><span class="fl">PVR dopo la terapia della PAH<small>WU, se c'è · conta solo nel DIA con PVR di base &gt;5</small></span><input type="number" id="pvrDopo" min="0.1" max="40" step="any" inputmode="decimal" placeholder="WU"><span class="vv" id="vDopo">—</span></div>
+    <div class="sot">Non sui soli numeri · p. 3679</div>
+    <div class="riga"><span class="fl">Desaturazione da sforzo<small>al test del cammino o al CPET</small></span>
+      <span class="seg">
+        <label><input type="radio" name="desat" value="si"><span>sì</span></label>
+        <label><input type="radio" name="desat" value="no"><span>no</span></label>
+      </span></div>
+    <div class="riga"><span class="fl">Eritrocitosi secondaria</span>
+      <span class="seg">
+        <label><input type="radio" name="erit" value="si"><span>sì</span></label>
+        <label><input type="radio" name="erit" value="no"><span>no</span></label>
+      </span></div>
+  </div>
+</div>
+</div>
+
+<div id="stPaz" class="hide">
+<div class="stage"><span class="stage-n">3</span><span class="stage-t">Il paziente e la terapia</span><span class="stage-w">Rec. Table 19, p. 3680 · p. 3679</span></div>
+<div class="card">
+  <div id="bloccoEis" class="hide">
+    <div class="riga"><span class="fl">Sintomatico</span>
+      <span class="seg">
+        <label><input type="radio" name="sint" value="si"><span>sì</span></label>
+        <label><input type="radio" name="sint" value="no"><span>no</span></label>
+      </span></div>
+    <div class="riga"><span class="fl">L'ossigeno alza stabilmente la saturazione e riduce i sintomi</span>
+      <span class="seg">
+        <label><input type="radio" name="oss" value="si"><span>sì</span></label>
+        <label><input type="radio" name="oss" value="no"><span>no</span></label>
+      </span></div>
+    <div class="riga"><span class="fl">Carenza di ferro</span>
+      <span class="seg">
+        <label><input type="radio" name="fe" value="si"><span>sì</span></label>
+        <label><input type="radio" name="fe" value="no"><span>no</span></label>
+      </span></div>
+    <div class="riga"><span class="fl">Trombosi dell'arteria polmonare</span>
+      <span class="seg">
+        <label><input type="radio" name="trom" value="si"><span>sì</span></label>
+        <label><input type="radio" name="trom" value="no"><span>no</span></label>
+      </span></div>
+    <div class="riga"><span class="fl">Emottisi significativa</span>
+      <span class="seg">
+        <label><input type="radio" name="emot" value="si"><span>sì</span></label>
+        <label><input type="radio" name="emot" value="no"><span>no</span></label>
+      </span></div>
+    <div class="riga"><span class="fl">Ematocrito<small>%</small></span><input type="number" id="hct" min="20" max="90" step="any" inputmode="decimal" placeholder="%"><span class="vv" id="vHct">—</span></div>
+    <div class="riga"><span class="fl">Emoglobina<small>g/dL · la fonte scrive «mg/dL», vedi sotto</small></span><input type="number" id="hb" min="5" max="30" step="any" inputmode="decimal" placeholder="g/dL"><span class="vv" id="vHb">—</span></div>
+    <label class="chk"><input type="checkbox" id="ipervisc"><span class="tx">Sintomi di iperviscosità</span></label>
+    <label class="chk"><input type="checkbox" id="donna"><span class="tx">Donna in età fertile</span></label>
+  </div>
+  <div id="bloccoRis" class="hide">
+    <div class="riga"><span class="fl">Rischio, con la stratificazione della PAH<small>Tool Rischio PAH</small></span>
+      <span class="seg">
+        <label><input type="radio" name="ris" value="basso"><span>basso</span></label>
+        <label><input type="radio" name="ris" value="int"><span>intermedio</span></label>
+        <label><input type="radio" name="ris" value="alto"><span>alto</span></label>
+      </span></div>
+  </div>
+  <label class="chk"><input type="checkbox" id="obiet"><span class="tx">In terapia della PAH, e gli obiettivi non sono raggiunti</span></label>
+</div>
+</div>
+
+<div class="stage"><span class="stage-n">→</span><span class="stage-t">La chiusura</span><span class="stage-w">Rec. Table 18, p. 3680 · p. 3679</span></div>
+<div class="card" id="outCh"></div>
+
+<div id="stTer" class="hide">
+<div class="stage"><span class="stage-n">→</span><span class="stage-t">La terapia</span><span class="stage-w">Rec. Table 19, p. 3680 · p. 3679</span></div>
+<div class="card" id="outTer"></div>
+</div>
+
+<div class="card" id="outT21"></div>
+
+<div class="card"><h3>Da sapere: incoerenze della fonte, altre linee guida, studi dopo il 2022</h3><div id="outInc"></div></div>
+<div class="card"><h3>Limiti per questo paziente</h3><ul class="lista" id="limiti"></ul></div>
+
+<div class="foot">
+  <strong>Fonti.</strong> Humbert M, Kovacs G, Hoeper MM, et al. 2022 ESC/ERS Guidelines for the diagnosis and treatment of pulmonary hypertension. <em>Eur Heart J</em> 2022;43:3618–3731 — Tab. 5 (p. 3637), § 7.5 (pp. 3678–3679), Tab. 21 (p. 3678), Rec. Table 18 e 19 (p. 3680). Accanto: 2025 ESC Guidelines per le malattie cardiovascolari in gravidanza, pp. 4507–4509. Schede tecniche per principio attivo: bosentan (EMA, testo del 30/09/2024). Dopo il 2022, senza cambiare una classe: Wang 2023 (PMID 37986143), Yasuhara 2023 (PMID 36721907). Ogni riga porta la sua pagina.<br><br>
+  Strumento personale di studio e consultazione: <strong>non sostituisce il giudizio clinico né il centro specializzato</strong>. Non dà dosi. Non salva i dati e non li invia in rete.
+</div>
+
+</div>
+<script>
+(function () {
+  "use strict";
+
+  /* ═══ DATI ═══════════════════════════════════════════════════════════════
+     Letti sulle immagini delle pagine (ESC/ERS 2022), 01/11/2026.
+     REC. TABLE 18, p. 3680, titolo: shunt con Qp/Qs >1,5:1, sulla PVR calcolata.
+       ASD, VSD o PDA, PVR <3 WU: I C. ASD, VSD o PDA, PVR 3-5 WU: IIa C. ASD, PVR >5
+       che con la terapia della PAH scende <5: IIb C. VSD o PDA, PVR >5, dopo una
+       valutazione attenta in centri specializzati: IIb C. ASD, PVR >5 nonostante la
+       terapia: III C. Sotto la tabella: non sui soli numeri, strategia multiparametrica.
+     P. 3679: chiusura solo con shunt prevalente senza PVR molto aumentata; non indicata con
+       desaturazione da sforzo (6MWT, CPET) o eritrocitosi secondaria; controindicata
+       nell'Eisenmenger, puo' nuocere nei difetti piccoli o coincidenti; nessuna prova a lungo
+       termine del treat-and-repair; ossigeno senza effetto sulla sopravvivenza; flebotomia da
+       evitare; sintomi di iperviscosita' con ematocrito >65%: idratazione; ferro e.v.: bolle
+       d'aria; AVK con aneurismi con trombo, aritmie atriali, tromboembolie, basso rischio
+       emorragico; Hb >20 (la fonte: mg/dL): citrato corretto; NOAC solo in centri esperti;
+       strategia sequenziale; embolia paradossa col catetere, s.c. preferibile.
+     TAB. 21, p. 3678: le quattro forme, con le note a e b. P. 3678: esclusa la post-capillare;
+       niente termodiluizione con shunt intracardiaco, Fick diretto; l'eritrocitosi puo' far
+       sovrastimare la PVR; predittori generali e dell'Eisenmenger.
+     REC. TABLE 19, p. 3680: rischio dopo la chiusura I C; rischio nell'Eisenmenger IIa C;
+       bosentan nell'Eisenmenger sintomatico I B; ossigeno IIa C; ferro IIa C; altri ERA, PDE5i,
+       riociguat, analoghi e agonisti della prostaciclina IIa C; dopo la correzione combinazione
+       orale iniziale a rischio basso e intermedio, con analogo della prostaciclina e.v./s.c. ad
+       alto rischio IIa C (nota c sul livello); sequenziale IIa C; anticoagulante orale con
+       trombosi dell'arteria polmonare, senza emottisi significativa, IIb C; gravidanza III C;
+       flebotomia di routine III C.
+     PAWP — Tab. 5, p. 3637: post-capillare PAWP >15. */
+  var QP = 1.5;                          // Rec. Table 18, titolo, p. 3680
+  var PVR = { a:3, b:5 };                // Rec. Table 18, p. 3680: <3, 3-5, >5
+  var PAWP = 15;                         // Tab. 5, p. 3637
+  var HCT = 65;                          // p. 3679
+  var HB = 20;                           // p. 3679
+  var DOM = { pvr:[0.1, 40], pawp:[1, 60], qp:[0.1, 10], hct:[20, 90], hb:[5, 30] };   // limiti dello strumento, non della fonte
+  var FORME = { eis:"Eisenmenger", prev:"shunt prevalente", picc:"difetto piccolo", corr:"dopo la correzione" };
+  var DIF = { asd:"DIA", vsd:"DIV", pda:"PDA" };
+
+  var R18 = "ESC/ERS 2022, Rec. Table 18, p. 3680", R19 = "ESC/ERS 2022, Rec. Table 19, p. 3680", T21 = "Tab. 21, p. 3678", T5 = "Tab. 5, p. 3637", P78 = "p. 3678", P79 = "p. 3679";
+
+  /* ═══ FUNZIONI PURE ═══════════════════════════════════════════════════ */
+  function inScala(v, k) { return v !== null && v !== undefined && !isNaN(v) && v >= DOM[k][0] && v <= DOM[k][1]; }
+  function vir(x) { return String(x).replace(".", ","); }
+
+  /* Dati che non tornano con la forma scelta. */
+  function contraddizioni(s) {
+    var c = [];
+    if (s.paz !== "ad" || !s.forma) return c;
+    if (s.forma === "eis") {
+      if (s.dir === "sd") c.push("Eisenmenger, ma shunt sinistro-destro: la Tab. 21 chiede uno shunt invertito o bidirezionale" + pg(T21) + ".");
+      if (s.pvr !== null && inScala(s.pvr, "pvr") && s.pvr < PVR.a) c.push("Eisenmenger, ma PVR " + vir(s.pvr) + " WU: la Tab. 21 parla di PVR molto alta" + pg(T21) + ".");
+    }
+    if (s.forma === "prev") {
+      if (s.dir === "bid") c.push("Shunt prevalente, ma shunt bidirezionale o invertito: la Tab. 21 lo vuole ancora sistemico-polmonare" + pg(T21) + ". Potrebbe essere un <b>Eisenmenger</b>, dove chiudere è controindicato.");
+      if (s.cian === "si") c.push("Shunt prevalente, ma cianosi a riposo: nella Tab. 21 non è di questa forma" + pg(T21) + ". Potrebbe essere un <b>Eisenmenger</b>, dove chiudere è controindicato.");
+      if (s.qp !== null && inScala(s.qp, "qp") && s.qp < 1) c.push("Shunt prevalente, ma Qp/Qs " + vir(s.qp) + ", sotto 1: il flusso netto non è sistemico-polmonare, come la Tab. 21 lo vuole" + pg(T21) + ". Potrebbe essere un <b>Eisenmenger</b>, dove chiudere è controindicato.");
+      if (s.pvr !== null && s.pvrDopo !== null && inScala(s.pvr, "pvr") && inScala(s.pvrDopo, "pvr") && s.pvr <= PVR.b && s.pvrDopo > PVR.b) c.push("PVR di base " + vir(s.pvr) + " WU, e " + vir(s.pvrDopo) + " WU dopo la terapia: i due numeri stanno in fasce diverse della tabella" + pg(R18) + ". Uno dei due va riletto.");
+    }
+    if (s.forma === "picc") {
+      if (s.pvr !== null && inScala(s.pvr, "pvr") && s.pvr < PVR.a) c.push("Difetto piccolo o coincidente, ma PVR " + vir(s.pvr) + " WU: la Tab. 21 parla di PVR molto alta" + pg(T21) + ".");
+    }
+    /* In ogni forma: una PAH ha la PAWP normale, e la forma post-capillare va esclusa prima, p. 3678. */
+    if (s.pawp !== null && inScala(s.pawp, "pawp") && s.pawp > PAWP) c.push("PAWP " + vir(s.pawp) + " mmHg, oltre 15" + pg(T5) + ": la forma post-capillare va esclusa prima di decidere" + pg(P78) + ".");
+    return c;
+  }
+
+  /* La riga della Rec. Table 18. Le esclusioni e le forme vengono prima dei numeri. */
+  function chiusura(s) {
+    var f = [], m = [], c = contraddizioni(s);
+    if (s.paz === "") return { stato:"manca", manca:["se è un adulto"] };
+    if (s.paz === "bam") return { stato:"bambino" };
+    if (!s.forma) return { stato:"manca", manca:["la forma della Tab. 21 (passo 1)"] };
+    if (s.forma === "eis") return { stato:"contro", k:"k4", bar:"controindicata", tit:"Chiusura controindicata", pag:T21 + "; " + P79, tx:"Nella sindrome di Eisenmenger il difetto non si chiude." };
+    if (s.forma === "picc") return { stato:"contro", k:"k4", bar:"controindicata", tit:"Chiusura controindicata", pag:T21 + "; " + P79, tx:"Il difetto non spiega la PVR, e chiuderlo può nuocere: il quadro è quello di un'IPAH." };
+    if (s.forma === "corr") return { stato:"chiuso", k:"kx", bar:"già chiuso", tit:"Difetto già chiuso: si tratta la PAH", pag:T21, tx:"" };
+    /* shunt prevalente */
+    if (c.length) return { stato:"contrad", k:"k4", bar:"dati in contraddizione", tit:"Dati in contraddizione", tx:"Finché non tornano, lo strumento non dà una riga: scambiare un Eisenmenger per uno shunt prevalente è l'errore da non fare." };
+    if (s.corregg === "no") return { stato:"nc", k:"k3", bar:"non correggibile", tit:"Non correggibile: la chiusura non si discute", pag:T21, tx:"" };
+    if (s.desat === "si" || s.erit === "si") return { stato:"esclusa", k:"k4", bar:"non indicata", tit:"Chiusura non indicata", pag:P79, tx:(s.desat === "si" ? "Desaturazione da sforzo" : "Eritrocitosi secondaria") + (s.desat === "si" && s.erit === "si" ? " ed eritrocitosi secondaria" : "") + ": fanno pensare a uno shunt che si inverte nello sforzo, qualunque sia la PVR a riposo." };
+    if (s.pvr !== null && !inScala(s.pvr, "pvr")) f.push("PVR " + s.pvr + " (0,1–40 WU)");
+    if (s.pvrDopo !== null && !inScala(s.pvrDopo, "pvr")) f.push("PVR dopo la terapia " + s.pvrDopo + " (0,1–40 WU)");
+    if (s.qp !== null && !inScala(s.qp, "qp")) f.push("Qp/Qs " + s.qp + " (0,1–10)");
+    if (s.pawp !== null && !inScala(s.pawp, "pawp")) f.push("PAWP " + s.pawp + " (1–60 mmHg)");
+    if (f.length) return { stato:"fuori", motivi:f };
+    if (!s.dif) m.push("il difetto");
+    if (s.qp === null) m.push("il Qp/Qs");
+    if (s.pvr === null) m.push("la PVR di base");
+    if (m.length) return { stato:"manca", manca:m };
+    if (s.dif === "alt") return { stato:"tabella", k:"kx", bar:"fuori dalla tabella", tit:"Fuori dalla Rec. Table 18", pag:R18, tx:"La tabella nomina DIA, DIV e PDA. Per gli altri difetti non dà una riga: decide il centro." };
+    if (s.qp <= QP) return { stato:"tabella", k:"kx", bar:"fuori dalla tabella", tit:"Fuori dalla Rec. Table 18", pag:R18, tx:"Con Qp/Qs " + vir(s.qp) + " non si supera 1,5:1, che è la condizione nel titolo della tabella. Per questo caso la fonte non dà una riga: decide il centro." };
+    var r;
+    if (s.pvr < PVR.a) r = { cor:"I", k:"k0", bar:"I C · chiudere", tit:"Chiudere", tx:"DIA, DIV o PDA con PVR sotto 3 WU." };
+    else if (s.pvr <= PVR.b) r = { cor:"IIa", k:"k1", bar:"IIa C · considerare", tit:"Chiusura da considerare", tx:"DIA, DIV o PDA con PVR da 3 a 5 WU." };
+    else if (s.dif === "asd") {
+      if (s.pvrDopo === null) return { stato:"prova", k:"k2", bar:"terapia, poi nuova PVR", tit:"Prima la terapia della PAH, poi si ricalcola la PVR", pag:R18, tx:"DIA con PVR oltre 5 WU: la tabella decide sulla PVR dopo la terapia. Sotto 5 WU la chiusura si può considerare " + corPill("IIb", "C") + "; oltre 5 WU non è raccomandata " + corPill("III", "C") + "." };
+      if (s.pvrDopo < PVR.b) r = { cor:"IIb", k:"k2", bar:"IIb C · si può considerare", tit:"Chiusura che si può considerare", tx:"DIA con PVR oltre 5 WU, scesa a " + vir(s.pvrDopo) + " WU con la terapia. Resta IIb C anche se scende sotto 3: le righe I C e IIa C non parlano di una PVR ottenuta con i farmaci (lettura dello strumento)." };
+      else if (s.pvrDopo > PVR.b) r = { cor:"III", k:"k4", bar:"III C · non chiudere", tit:"Chiusura non raccomandata", tx:"DIA con PVR che resta oltre 5 WU nonostante la terapia (" + vir(s.pvrDopo) + " WU)." };
+      else return { stato:"gap", k:"kx", bar:"—", tit:"—", pag:R18, tx:"PVR di 5 WU esatti dopo la terapia: la riga IIb C chiede «sotto 5», la III C «oltre 5», e questo valore la tabella non lo copre. Non è scesa sotto 5: lo strumento non dà una classe, e decide il centro." };
+    }
+    else r = { cor:"IIb", k:"k2", bar:"IIb C · si può considerare", tit:"Chiusura che si può considerare, dopo una valutazione attenta in un centro specializzato", tx:DIF[s.dif] + " con PVR oltre 5 WU: la riga non chiede la prova della terapia." };
+    r.stato = "riga"; r.liv = "C"; r.pag = R18;
+    /* Una casella vuota non vale «normale»: la riga si dice, l'esito «chiudere» o «non chiudere» no. */
+    r.aperti = [];
+    if (s.dir === "") r.aperti.push("la direzione dello shunt");
+    if (s.cian === "") r.aperti.push("la cianosi a riposo");
+    if (s.pawp === null) r.aperti.push("la PAWP");
+    if (s.met === "") r.aperti.push("il metodo per la portata");
+    if (s.corregg === "") r.aperti.push("se il difetto è correggibile");
+    if (s.desat === "") r.aperti.push("la desaturazione da sforzo");
+    if (s.erit === "") r.aperti.push("l'eritrocitosi secondaria");
+    r.apertoMet = s.met === "termo";
+    if (r.aperti.length || r.apertoMet) r.tit = "Riga " + r.cor + " " + r.liv + ": non è ancora un esito";
+    return r;
+  }
+
+  /* ═══ STATO E DISEGNO ═════════════════════════════════════════════════ */
+  function el(id) { return document.getElementById(id); }
+  function ckv(id) { var e = el(id); return !!(e && e.checked); }
+  function num(id) { var v = el(id).value; if (v === "") return null; var n = parseFloat(String(v).replace(",", ".")); return isNaN(n) ? null : n; }
+  function radio(n) { var e = document.querySelector('input[name="' + n + '"]:checked'); return e ? e.value : ""; }
+  function pg(p) { return ' <span class="pg">' + p + "</span>"; }
+  function corPill(c, l) { var k = { "I":"c1", "IIa":"c2a", "IIb":"c2b", "III":"c3" }[c]; return '<span class="cor ' + k + '">' + c + "</span>" + (l ? ' <span class="cor ' + k + '" style="opacity:.85">' + l + "</span>" : ""); }
+  function nota(g, t) { return '<div class="nota ' + (g || "") + '">' + t + "</div>"; }
+  function chip(k, t) { return '<span class="cat ' + k + '">' + t + "</span>"; }
+  function sot(t) { return '<div class="sot">' + t + "</div>"; }
+  function rr(st, c, l, tx, pag) {
+    var cl = st === "si" ? " att" : (st === "no" ? " off" : (st === "stop" ? " stp" : ""));
+    var ic = st === "si" ? "→" : (st === "no" ? "–" : (st === "stop" ? "■" : "?"));
+    return '<div class="passo' + cl + '"><span class="ico">' + ic + '</span><span class="tx">' + (c ? corPill(c, l) + " " : "") + tx + (pag ? pg(pag) : "") + "</span></div>";
+  }
+  function sino(v) { return v === "si" ? "si" : (v === "no" ? "no" : "cond"); }
+
+  function S() {
+    return {
+      paz:radio("paz"), forma:radio("forma"), dir:radio("dir"), cian:radio("cian"), met:radio("met"),
+      pvr:num("pvr"), pawp:num("pawp"), corregg:radio("corregg"), dif:radio("dif"), qp:num("qp"), pvrDopo:num("pvrDopo"), desat:radio("desat"), erit:radio("erit"),
+      sint:radio("sint"), oss:radio("oss"), fe:radio("fe"), trom:radio("trom"), emot:radio("emot"), hct:num("hct"), hb:num("hb"), ipervisc:ckv("ipervisc"), donna:ckv("donna"),
+      ris:radio("ris"), obiet:ckv("obiet")
+    };
+  }
+
+  function terapia(s) {
+    var h = "", st;
+    if (s.forma === "eis") {
+      h += sot("Sindrome di Eisenmenger · si valuta");
+      h += rr("si", "IIa", "C", "<b>Valutazione del rischio</b>, da considerare. Predittori di mortalità in uno studio multicentrico: shunt pre-tricuspidale, età avanzata, saturazione a riposo bassa, assenza di ritmo sinusale, versamento pericardico" + pg(P78) + ". Tool Rischio PAH.", R19);
+      h += sot("Si tratta");
+      h += rr(sino(s.sint), "I", "B", "<b>Bosentan</b>" + (s.sint === "no" ? ": la riga chiede un paziente sintomatico." : ", nel paziente sintomatico, per la capacità d'esercizio.") + " Dose, rene, fegato e interazioni: <b>Tool Farmaci PAH</b>.", R19);
+      h += rr("si", "IIa", "C", "<b>Altri ERA, PDE5i, riociguat, analoghi e agonisti del recettore della prostaciclina</b>, da considerare. Si parte da un ERA orale o da un PDE5i e si sale, guidati dai sintomi; se gli orali non bastano si passa per tempo alle vie e.v. o s.c." + pg(P79) + ". Con lo shunt destro-sinistro il catetere venoso centrale espone all'embolia paradossa: si può preferire la via s.c." + pg(P79) + ".", R19);
+      h += rr(s.obiet ? "si" : "cond", "IIa", "C", "<b>Combinazione sequenziale</b>, se gli obiettivi non sono raggiunti.", R19);
+      h += rr(sino(s.oss), "IIa", "C", "<b>Ossigeno</b>" + (s.oss === "no" ? ": la riga lo vuole dove alza stabilmente la saturazione e riduce i sintomi." : ", dove alza stabilmente la saturazione e riduce i sintomi.") + " Nessun effetto dimostrato sulla sopravvivenza" + pg(P79) + ".", R19);
+      h += rr(sino(s.fe), "IIa", "C", "<b>Ferro</b>" + (s.fe === "no" ? ": la riga chiede una carenza." : ", con carenza marziale.") + " Col ferro e.v. attenzione alle bolle d'aria" + pg(P79) + ". Dosi: prontuario del capitolo 08.", R19);
+      st = s.trom === "si" ? (s.emot === "si" ? "no" : (s.emot === "no" ? "si" : "cond")) : (s.trom === "no" ? "no" : "cond");
+      h += rr(st, "IIb", "C", "<b>Anticoagulante orale</b>, con trombosi dell'arteria polmonare e senza emottisi significativa" + (s.trom === "si" && s.emot === "si" ? ": <b>qui c'è l'emottisi, e la riga non vale</b>." : (s.trom === "no" ? ": qui nessuna trombosi." : ".")) + " Il testo considera gli AVK anche con aneurismi ampi con trombo, aritmie atriali, tromboembolie pregresse, se il rischio emorragico è basso" + pg(P79) + ". I NOAC si iniziano solo in centri esperti: in un registro tedesco, più sanguinamenti, eventi maggiori e mortalità" + pg(P79) + ".", R19);
+      if (s.hb !== null && inScala(s.hb, "hb") && s.hb > HB) h += nota("", "<b>Emoglobina " + vir(s.hb) + " g/dL, oltre 20</b>: l'INR standard è meno accurato, servono provette con citrato corretto per l'ematocrito" + pg(P79) + ".");
+      h += sot("Non si fa");
+      h += rr(s.donna ? "stop" : "cond", "III", "C", "<b>Gravidanza: non raccomandata.</b>" + (s.donna ? " Contraccezione efficace; la fonte propone impianti o dispositivi intrauterini al levonorgestrel" + pg(P79) + ", ma col bosentan i contraccettivi ormonali, per qualunque via, sono inaffidabili come unico metodo (scheda tecnica di bosentan, EMA, testo del 30/09/2024, § 4.5, 4.6)." : ""), R19);
+      h += rr("stop", "III", "C", "<b>Flebotomia di routine</b> per abbassare l'ematocrito: no. L'eritrocitosi è utile al trasporto di ossigeno" + pg(P79) + ".", R19);
+      if (s.ipervisc) {
+        if (s.hct === null) h += nota("", "<b>Sintomi di iperviscosità</b>: — manca l'ematocrito; la fonte parla di quelli con ematocrito oltre 65%" + pg(P79) + ".");
+        else if (inScala(s.hct, "hct") && s.hct > HCT) h += nota("info", "<b>Sintomi di iperviscosità con ematocrito " + vir(s.hct) + "%, oltre 65</b>: idratazione adeguata" + pg(P79) + ".");
+        else if (inScala(s.hct, "hct")) h += nota("", "<b>Sintomi di iperviscosità con ematocrito " + vir(s.hct) + "%</b>: la frase della fonte vale oltre 65%" + pg(P79) + ", e sotto non dice che cosa fare; la flebotomia di routine resta III C.");
+      }
+      h += nota("spenta", "<b>Sempre</b>: niente sforzi strenui, attività lieve o moderata; tutte le vaccinazioni; profilassi dell'endocardite con la cianosi (Tool Profilassi EI); chirurgia solo se essenziale, in centri con anestesisti esperti; con sepsi pensare all'endocardite, con sintomi neurologici o cefalea nuova all'ascesso cerebrale" + pg(P79) + ".");
+    }
+    if (s.forma === "corr") {
+      h += sot("PAH dopo la correzione");
+      h += rr("si", "I", "C", "<b>Valutazione del rischio</b>. Questi pazienti hanno una mortalità più alta dell'Eisenmenger, ed erano nei grandi RCT" + pg(P79) + ": Tool Rischio PAH.", R19);
+      h += rr(s.ris === "alto" ? "no" : (s.ris ? "si" : "cond"), "IIa", "C", "<b>Combinazione orale iniziale</b>, a rischio basso o intermedio" + (s.ris === "alto" ? ": qui il rischio è alto." : ".") + " Il livello è C perché in AMBITION i pazienti con cardiopatia congenita erano pochissimi (nota c).", R19);
+      h += rr(s.ris === "alto" ? "si" : (s.ris ? "no" : "cond"), "IIa", "C", "<b>Combinazione iniziale con un analogo della prostaciclina e.v. o s.c.</b>, ad alto rischio.", R19);
+      h += rr(s.obiet ? "si" : "cond", "IIa", "C", "<b>Combinazione sequenziale</b>, se gli obiettivi non sono raggiunti.", R19);
+      h += rr("si", "IIa", "C", "<b>ERA, PDE5i, riociguat, analoghi e agonisti del recettore della prostaciclina</b>, da considerare. Quali e con che dose: <b>Tool Farmaci PAH</b>.", R19);
+      h += rr("cond", "IIa", "C", "<b>Ferro</b>, con carenza marziale. Col ferro e.v. attenzione alle bolle d'aria" + pg(P79) + ". Dosi: prontuario del capitolo 08.", R19);
+    }
+    if (s.forma === "picc" || s.forma === "prev") {
+      h += sot(s.forma === "picc" ? "Difetto piccolo o coincidente" : "Shunt prevalente");
+      if (s.forma === "picc") h += rr("si", "", "", "<b>Si tratta con i farmaci della PAH</b>, con la stratificazione completa del rischio (Tool Rischio PAH): la fonte lo scrive nel testo, senza una riga sua.", P79);
+      else h += nota("", "L'effetto dei farmaci della PAH con uno shunt prevalente è <b>meno documentato</b>" + pg(P79) + ".");
+      h += rr("si", "IIa", "C", "<b>ERA, PDE5i, riociguat, analoghi e agonisti del recettore della prostaciclina</b>, da considerare nella cardiopatia congenita dell'adulto. Dose, rene e fegato: <b>Tool Farmaci PAH</b>.", R19);
+      h += rr(s.obiet ? "si" : "cond", "IIa", "C", "<b>Combinazione sequenziale</b>, se gli obiettivi non sono raggiunti.", R19);
+      h += rr("cond", "IIa", "C", "<b>Ferro</b>, con carenza marziale. Col ferro e.v. attenzione alle bolle d'aria" + pg(P79) + ". Dosi: prontuario del capitolo 08.", R19);
+    }
+    h += nota("spenta", "Trapianto cuore-polmoni, o di polmone con correzione cardiaca: casi molto selezionati che non rispondono, limitato da organi e complessità; mortalità alta nel primo anno, poi relativamente bassa" + pg(P79) + ".");
+    return h;
+  }
+
+  function disegna() {
+    var s = S(), r = chiusura(s), c = contraddizioni(s), i, h;
+    var chk = document.querySelectorAll(".chk");
+    for (i = 0; i < chk.length; i++) {
+      var inp = chk[i].querySelector("input"), on = !!(inp && inp.checked);
+      if (on && (" " + chk[i].className + " ").indexOf(" on ") < 0) chk[i].className += " on";
+      if (!on) chk[i].className = chk[i].className.replace(/(^|\s)on(\s|$)/g, " ").replace(/\s+$/, "");
+    }
+    function mostra(id, sn) { var e = el(id); e.className = e.className.replace(/(^|\s)hide(\s|$)/g, " ").replace(/\s+$/, "") + (sn ? "" : " hide"); }
+    var ad = s.paz === "ad", haF = ad && !!s.forma;
+    mostra("bloccoForma", s.paz !== "bam");
+    mostra("stEmo", s.paz !== "bam");
+    mostra("bloccoChiusura", ad && s.forma === "prev");
+    mostra("stPaz", haF);
+    mostra("bloccoEis", haF && s.forma === "eis");
+    mostra("bloccoRis", haF && s.forma === "corr");
+    mostra("stTer", haF);
+
+    /* accanto ai campi */
+    el("vPvr").innerHTML = s.pvr === null ? "—" : (inScala(s.pvr, "pvr") ? (s.pvr < PVR.a ? "&lt;3" : (s.pvr <= PVR.b ? "3–5" : "&gt;5")) : "fuori scala");
+    el("vPawp").innerHTML = s.pawp === null ? "—" : (inScala(s.pawp, "pawp") ? (s.pawp > PAWP ? "&gt;15" : "≤15") : "fuori scala");
+    el("vQp").innerHTML = s.qp === null ? "—" : (inScala(s.qp, "qp") ? (s.qp > QP ? "&gt;1,5" : "≤1,5") : "fuori scala");
+    el("vDopo").innerHTML = s.pvrDopo === null ? "—" : (inScala(s.pvrDopo, "pvr") ? (s.pvrDopo < PVR.b ? "&lt;5" : (s.pvrDopo > PVR.b ? "&gt;5" : "5 esatti")) : "fuori scala");
+    el("vHct").innerHTML = s.hct === null ? "—" : (inScala(s.hct, "hct") ? (s.hct > HCT ? "&gt;65" : "≤65") : "fuori scala");
+    el("vHb").innerHTML = s.hb === null ? "—" : (inScala(s.hb, "hb") ? (s.hb > HB ? "&gt;20" : "≤20") : "fuori scala");
+
+    /* la chiusura */
+    h = "<h3>Rec. Table 18, p. 3680 — con Qp/Qs &gt;1,5:1, sulla PVR calcolata</h3>";
+    if (r.stato === "bambino") {
+      h += '<div class="esito">' + chip("kx", "—") + '<span class="muted">solo adulto</span></div>';
+      h += nota("info", "<b>Questo strumento è dell'adulto.</b> Nel bambino i flussi e la PVR si leggono indicizzati, e lo strumento non dà una riga: c'è il progetto pediatrico, Distillati-cardio-pediatria, e la fonte ne parla nel § 7.8, pp. 3681–3685.");
+    }
+    else if (r.stato === "manca") h += '<div class="esito">' + chip("kx", "—") + '<span class="muted">manca ' + r.manca.join(", ") + "</span></div>";
+    else if (r.stato === "fuori") h += '<div class="esito">' + chip("kx", "—") + '<span class="muted">fuori scala: ' + r.motivi.join("; ") + "</span></div>";
+    else {
+      h += '<div class="esito"><span class="big">' + r.tit + "</span>" + (r.cor ? corPill(r.cor, r.liv) : "") + "</div>";
+      if (r.tx) h += '<div style="font-size:14px;margin-top:4px">' + r.tx + (r.pag ? pg(r.pag) : "") + "</div>";
+      else if (r.pag) h += '<div style="margin-top:2px">' + pg(r.pag) + "</div>";
+      if (r.stato === "riga" && r.aperti.length) h += nota("stop", "<b>La riga è questa, la decisione no.</b> Manca: " + r.aperti.join(", ") + ". Una casella vuota non vale «normale»." + (s.desat === "" || s.erit === "" ? " Con desaturazione da sforzo o eritrocitosi secondaria la chiusura non è indicata" + pg(P79) + "." : "") + (s.pawp === null ? " La forma post-capillare va esclusa prima" + pg(P78) + "." : "") + (s.dir === "" || s.cian === "" ? " Uno shunt invertito o la cianosi a riposo fanno pensare a un Eisenmenger, dove chiudere è controindicato" + pg(T21) + "." : ""));
+      if (r.stato === "riga" && r.apertoMet) h += nota("stop", "<b>PVR con la termodiluizione.</b> Con uno shunt intracardiaco va evitata, e il Fick diretto è il metodo più accurato" + pg(P78) + ": il numero su cui poggia la riga è da rifare.");
+    }
+    for (i = 0; i < c.length; i++) h += nota("stop", "<b>Dati in contraddizione.</b> " + c[i]);
+    if (ad && s.forma === "prev" && s.erit === "si") h += nota("", "L'eritrocitosi può anche far sovrastimare la PVR" + pg(P78) + ".");
+    if (r.stato === "riga" && s.pvrDopo !== null && s.pvr <= PVR.b) h += nota("spenta", "La PVR dopo la terapia qui non cambia la riga: la tabella la usa solo nel DIA con PVR di base oltre 5 WU (lettura dello strumento, che tiene la PVR di base per le righe I C e IIa C).");
+    if (r.stato === "riga" && s.pvrDopo !== null && s.pvr > PVR.b && s.dif !== "asd") h += nota("spenta", "Nel " + DIF[s.dif] + " la PVR dopo la terapia non entra nella riga.");
+    if (r.stato === "prova" || (r.stato === "riga" && r.cor === "IIb" && s.dif === "asd")) h += nota("", "È, in pratica, un <b>treat-and-repair</b>: un beneficio a lungo termine non è dimostrato" + pg(P79) + ", ed è la ragione della classe bassa. La PVR si ricalcola con lo stesso metodo e si legge con l'ematocrito.");
+    if (s.paz !== "bam") h += nota("info", "<b>Mai sui soli numeri.</b> La fonte lo scrive sotto la tabella: serve una valutazione multiparametrica" + pg(R18 + "; " + P79) + ". Mancano anche dati prospettici su test di vasoreattività, occlusione col pallone e biopsia polmonare per giudicare l'operabilità" + pg(P79) + ".");
+    el("outCh").innerHTML = h;
+
+    /* la terapia */
+    if (haF) el("outTer").innerHTML = "<h3>Le righe, con la loro classe</h3>" + (c.length ? nota("stop", "<b>Dati in contraddizione, qui sopra:</b> queste righe valgono solo se i dati tornano.") : "") + terapia(s);
+
+    /* Tab. 21 */
+    h = "<h3>Le quattro forme — Tab. 21, p. 3678</h3>";
+    h += '<table class="tab">';
+    h += "<tr" + (s.forma === "eis" ? ' class="on"' : "") + "><td><b>1 · Eisenmenger.</b> Difetti ampi, intra- o extracardiaci, nati come shunt sistemico-polmonare, arrivati a PVR molto alta e shunt invertito o bidirezionale; di solito cianosi, eritrocitosi secondaria, danno multiorgano. <b>Chiusura controindicata.</b></td></tr>";
+    h += "<tr" + (s.forma === "prev" ? ' class="on"' : "") + "><td><b>2 · Shunt prevalente.</b> Difetti moderati o ampi; PVR lievemente o moderatamente aumentata, shunt ancora sistemico-polmonare, niente cianosi a riposo. Correggibile<sup>a</sup> o non correggibile.</td></tr>";
+    h += "<tr" + (s.forma === "picc" ? ' class="on"' : "") + "><td><b>3 · Difetto piccolo o coincidente<sup>b</sup>.</b> PVR marcatamente alta con un difetto senza peso emodinamico, di solito DIV &lt;1 cm e DIA &lt;2 cm di diametro efficace all'eco. Quadro molto simile all'IPAH. <b>Chiusura controindicata.</b></td></tr>";
+    h += "<tr" + (s.forma === "corr" ? ' class="on"' : "") + "><td><b>4 · Dopo la correzione.</b> Cardiopatia riparata; la PAH persiste subito dopo, o compare mesi o anni dopo, senza lesioni emodinamiche post-operatorie significative.</td></tr></table>";
+    h += '<div class="muted" style="font-size:12px;margin-top:4px"><sup>a</sup> Con la chirurgia o per via percutanea: Rec. Table 18. <sup>b</sup> Le misure valgono per l\'adulto, e anche lì il solo diametro può non bastare: contano gradiente, entità e direzione dello shunt, Qp/Qs.</div>';
+    el("outT21").innerHTML = h;
+
+    /* da sapere */
+    function inc(tocca, x) { return nota(tocca ? "" : "spenta", (tocca ? "<b>Tocca questo caso.</b> " : "") + x); }
+    h = "";
+    h += inc(r.stato === "gap", "<b>5 WU esatti dopo la terapia.</b> Nel DIA le righe dicono «sotto 5» e «oltre 5»" + pg(R18) + ": il 5 esatto non ha riga. Alla PVR di base 5 WU esatti stanno nella riga «3–5», IIa C.");
+    h += inc((r.stato === "riga" && r.cor === "IIb") || r.stato === "prova", "<b>Riga e testo, oltre 5 WU.</b> Il testo ammette la chiusura solo con uno shunt prevalente senza una PVR molto aumentata, e non dà un numero" + pg(P79) + "; la Tab. 21 parla di PVR lievemente o moderatamente aumentata" + pg(T21) + "; la Rec. Table 18 va oltre 5 WU senza un tetto" + pg(R18) + ". La fonte non le concilia, e lo strumento non mette un tetto suo: decide il centro.");
+    h += inc(r.stato === "tabella" && s.dif !== "alt", "<b>Il Qp/Qs &gt;1,5</b> sta soltanto nel titolo della tabella" + pg(R18) + ": nessuna riga lo ripete, e la fonte non dice che cosa fare sotto quella soglia.");
+    h += inc(s.forma === "eis" && s.sint !== "", "<b>Bosentan, «sintomatico» o classe WHO III.</b> La riga dice «sintomatico» (I B)" + pg(R19) + ", lo studio che il testo cita riguarda la classe WHO III" + pg(P79) + ". Vale la riga.");
+    h += inc(s.forma === "eis" && s.hb !== null, "<b>Un'unità che non torna.</b> La fonte scrive emoglobina «&gt;20 mg/dL»" + pg(P79) + ": con ogni probabilità g/dL, lettura nostra. Lo stesso per la PCR «&gt;10 mg/mL»" + pg(P78) + ", probabilmente mg/L.");
+    h += inc(s.forma === "corr", "<b>Nota c della Rec. Table 19.</b> Il livello della combinazione iniziale dopo la correzione è diverso da quello della ESC 2020 sulle cardiopatie congenite, perché in AMBITION questi pazienti erano pochissimi" + pg(R19) + ".");
+    h += inc(s.forma === "eis" && s.donna, "<b>CONFRONTO · ESC 2025, malattie cardiovascolari in gravidanza</b>, più recente: conferma e aggiunge la pratica. Scompenso destro, embolia paradossa, cianosi che peggiora con la vasodilatazione. Con saturazione oltre 90% perdita fetale intorno al 10%, sotto 85% nati vivi solo il 12%" + pg("ESC 2025, p. 4507") + ". Con gli ERA si aggiunge un metodo di barriera" + pg("ESC 2025, p. 4508") + ". Se la gravidanza c'è si discute l'interruzione, nei centri per l'IP (I C nel suo sistema); ERA, riociguat e selexipag non si danno (III C nel suo sistema); filtri sulle linee e.v." + pg("ESC 2025, pp. 4508–4509") + ".");
+    h += inc((r.stato === "prova") || (r.stato === "riga" && s.dif === "asd" && r.cor === "IIb"), "<b>Dopo il 2022, senza cambiare la classe IIb C.</b> Metanalisi di 9 studi a braccio unico, 335 pazienti con PAH grave e cardiopatia congenita: terapia, chiusura, di nuovo terapia. Dal basale calano pressione polmonare e PVR, sale il test del cammino, mortalità combinata 5%. Senza controlli, a breve termine: non prova che chiudere sia meglio che non chiudere (Wang 2023, PMID 37986143).");
+    h += inc(false, "<b>Dopo il 2022, i farmaci.</b> Metanalisi a rete di 14 studi, 807 pazienti: test del cammino +48,92 m con bosentan (IC 95% 0,32–97,55), +59,70 m con sildenafil (0,88–118,53); ricerca chiusa a maggio 2022, popolazione mista. Conferma, senza cambiare le righe (Yasuhara 2023, PMID 36721907).");
+    h += inc(false, "<b>Il macitentan</b> in un RCT nell'Eisenmenger non ha cambiato il test del cammino, migliorato in entrambi i bracci, con NT-proBNP e PVR ridotti nel braccio attivo; l'iloprost nebulizzato aggiunto alla terapia orale non ha migliorato il test del cammino in un piccolo studio pilota" + pg(P79) + ".");
+    el("outInc").innerHTML = h;
+
+    /* limiti */
+    var lim = [];
+    lim.push("<b>Non è una decisione sui numeri.</b> Le classi sono della Rec. Table 18, ma la chiusura si decide in un centro, con sforzo, laboratorio e imaging" + pg(P78 + "; " + P79) + ". I criteri su Qp/Qs e PVR vengono dalla ESC 2020 sulle cardiopatie congenite dell'adulto" + pg(P79) + ".");
+    lim.push("<b>Solo adulto</b>, e solo DIA, DIV e PDA per la chiusura. Nelle cardiopatie complesse i criteri ecocardiografici standard possono non valere" + pg(P78) + "; nell'IP segmentaria l'effetto dei farmaci è dibattuto, e nella circolazione di Fontan i risultati sono contrastanti" + pg(P79) + ".");
+    lim.push("<b>Letture dello strumento.</b> Le esclusioni di p. 3679 vengono prima dei numeri. Con dati in contraddizione nello shunt prevalente non dà una riga; nell'Eisenmenger e nel difetto piccolo resta «controindicata», che è la lettura prudente. La PVR di base decide le righe I C e IIa C; dopo la terapia conta solo nel DIA oltre 5 WU. Un Qp/Qs di 1,5 esatto non supera la soglia. Con una casella vuota, o con la termodiluizione, lo strumento dice la riga e non l'esito. La PVR va scritta non indicizzata: la tabella scrive WU, e la PVRI ha un'altra scala" + pg("Tab. 11, p. 3646") + ". I limiti di scala dei campi sono nostri.");
+    lim.push("<b>Nessuna dose.</b> Bosentan e gli altri: Tool Farmaci PAH. Rischio: Tool Rischio PAH. La fonte non scrive una terapia per ogni forma: dove la riga è generica lo strumento lo dice.");
+    el("limiti").innerHTML = "<li>" + lim.join("</li><li>") + "</li>";
+
+    /* barra */
+    function bar(id, k, x) { var b = el(id); b.className = "cat " + k; b.innerHTML = x; }
+    bar("barForma", haF ? "k1" : "kx", s.paz === "bam" ? "bambino" : (haF ? FORME[s.forma] : "—"));
+    if (r.stato === "riga" && (r.aperti.length || r.apertoMet)) bar("barChiusura", "k2", r.cor + " " + r.liv + " · da controllare");
+    else if (r.bar) bar("barChiusura", r.k, r.bar);
+    else bar("barChiusura", "kx", "—");
+  }
+
+  document.addEventListener("input", disegna);
+  document.addEventListener("change", disegna);
+  el("azzera").addEventListener("click", function () {
+    var ins = document.querySelectorAll("input"), i;
+    for (i = 0; i < ins.length; i++) {
+      if (ins[i].type === "checkbox" || ins[i].type === "radio") ins[i].checked = false;
+      else ins[i].value = "";
+    }
+    disegna();
+    window.scrollTo(0, 0);
+  });
+
+  window.SHUNT_MOTORE = { QP:QP, PVR:PVR, PAWP:PAWP, HCT:HCT, HB:HB, chiusura:chiusura, contraddizioni:contraddizioni };
+  disegna();
+})();
+
+</script>
+<script data-iphone="web">
+// Solo da un indirizzo https, cioe' dalla pagina pubblicata: aperto come file
+// il tool non cerca ne' manifest ne' service worker, che accanto al file non
+// ci sono. Un errore qui non deve fermare niente: e' un di piu'.
+(function(){
+if(location.protocol!=="https:") return;
+try{
+  var t=document.getElementsByTagName("head")[0];
+  var m=document.createElement("link"); m.rel="manifest"; m.href="manifest.webmanifest";
+  var i=document.createElement("link"); i.rel="apple-touch-icon"; i.href="icona-180.png";
+  t.appendChild(m); t.appendChild(i);
+  if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js")["catch"](function(){});
+}catch(e){}
+})();
+</script>
+<script data-iphone="fine">document.documentElement.className+=" motore-ok";</script>
+</body>
+</html>
